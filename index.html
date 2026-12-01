@@ -22,6 +22,10 @@
     </header>
     <!-- statistique  -->
     <main class="mx-auto p-4 sm:p-6">
+        <section class=" h-72 rounded-xl  flex items-center mb-2 px-1">
+            <img src="assets/images/img2.png" class="w-full h-full object-cover rounded-xl" alt="Greenhouse">
+        </section>
+
         <section id="statistique" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <article class="border border-[#E5EFE8] rounded-lg p-4 shadow-md text-center">
                 <h2 class="text-sm font-semibold text-[#176B55]">
@@ -136,7 +140,7 @@
                     </select>
                 </div>
 
-                <!-- Sort -->
+                <!-- sort -->
                 <div>
                     <label for="sortPlants" class="block text-sm font-medium text-gray-700 mb-2">
                         Trier par
@@ -160,7 +164,7 @@
             </div>
 
             <!-- Plants Cards Grid -->
-            <div id="plantsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div id="plantscontainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             </div>
 
             <!-- Empty plants -->
@@ -185,7 +189,7 @@
         </section>
 
         <!-- Plant Card Template -->
-        <section id="plantexemple">
+        <section id="plantexemple" class="hidden">
             <article class="bg-white border border-[#E5EFE8] rounded-xl shadow-sm ">
                 <!-- Plant Image -->
                 <img data-img="image" src="" alt="" class="w-full h-48 object-cover">
@@ -221,17 +225,15 @@
 
                     <!-- Stock  Badge -->
                     <span data-badge="badge"
-                        class="hidden block mt-3 bg-red-50 text-red-600 text-sm font-semibold p-2 rounded-full">
+                        class="hidden mt-3 bg-red-50 text-red-600 text-sm font-semibold p-2 rounded-full">
                         Stock critique
                     </span>
-
                     <!-- Actions -->
                     <div class="flex gap-2 mt-4">
                         <button type="button" data-edit="edit"
                             class="flex-1 border border-[#3D9B7A] text-[#176B55] hover:bg-[#E8F3EE] font-semibold text-sm p-2 rounded-lg">
                             Modifier
                         </button>
-
                         <button type="button" data-action="delete"
                             class="flex-1 border border-red-200 text-red-600 hover:bg-red-50 font-semibold text-sm p-2 rounded-lg ">
                             Supprimer
@@ -240,8 +242,104 @@
                 </div>
             </article>
         </section>
-
     </main>
+    <!-- Modal Ajouter / Modifier -->
+    <dialog id="plantmodal" class="w-[90%] max-w-lg rounded-xl m-auto p-3 sm:p-4 shadow-lg backdrop:bg-[#E8F3EE]">
+
+        <div class="flex items-center justify-between mb-5">
+            <h2 id="plantmodaltitle" class="text-xl text-center font-bold text-[#176B55]">
+                Ajouter une plante
+            </h2>
+
+            <button type="button" id="closeplantmodal" class="text-gray-500 hover:text-red-500 text-lg">
+                x
+            </button>
+        </div>
+
+        <form id="plantform">
+
+            <div>
+                <label for="plantname" class="block text-sm font-semibold mb-1">
+                    Nom
+                </label>
+                <input type="text" id="plantname" name="name" required
+                    class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+            </div>
+
+            <div>
+                <label for="scientificnamemodel" class="block text-sm font-medium mb-1">
+                    Nom scientifique
+                </label>
+                <input type="text" id="scientificnamemodel" name="scientificnamemodel" required
+                    class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="plantcategory" class="block text-sm font-semibold mb-1">
+                        Catégorie
+                    </label>
+                    <select id="plantcategory" name="category" required
+                        class="w-full border border-gray-300 rounded-lg p-2 bg-white">
+                        <option value="">Choisir</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="plantexposure" class="block text-sm font-semibold mb-1">
+                        Exposition
+                    </label>
+                    <select id="plantexposure" name="exposition" required
+                        class="w-full border border-gray-300 rounded-lg p-2 bg-white">
+                        <option value="">Choisir</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Ombre">Ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="plantquantity" class="block text-sm font-semibold mb-1">
+                        Quantité
+                    </label>
+                    <input type="number" id="plantquantity" name="quantity" min="0" required
+                        class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                </div>
+                <div>
+                    <label for="plantprice" class="block text-sm font-semibold mb-1">
+                        Prix unitaire (DH)
+                    </label>
+                    <input type="number" id="plantprice" name="price" min="0" required
+                        class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                </div>
+            </div>
+            <div>
+                <label for="plantimage" class="block text-sm font-semibold mb-1">
+                    URL image (facultatif)
+                </label>
+                <input type="url" id="plantimage" name="image"
+                    class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t">
+                <button type="button" id="cancelplantmodal" class="p-2  border rounded-lg ">
+                    Annuler
+                </button>
+                <button type="submit" id="ajouterplantbtn"
+                    class=" p-2 bg-[#3D9B2A] hover:bg-[#3D9B7A] text-white rounded-lg">
+                    Ajouter
+                </button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="./assets/js/app.js" type="module"></script>
 </body>
 
