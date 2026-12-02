@@ -32,7 +32,7 @@ export async function afficherplants(plant) {
         const badge = card.querySelector('[data-badge="badge"]');
         if (Number(element.quantity) <= 5) {
             badge.classList.remove("hidden")
-            badge.classList.add("inline-block")
+            badge.classList.add("block")
         }
         // Ajouter la carte dans le container
         plantsContainer.appendChild(card)

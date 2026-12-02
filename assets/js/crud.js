@@ -1,8 +1,9 @@
-export function ajouterPlant(plants, afficherplants, statistique) {
+export function ajouterplant(plants, afficherplants, statistique) {
     const form = document.getElementById("plantform")
     const modal = document.getElementById("plantmodal")
     form.addEventListener("submit", (e) => {
         e.preventDefault()
+        if (form.getAttribute("idmodifier")) return
         const lastplant = plants.at(-1)
         const newid = lastplant ? Number(lastplant.id.slice(4)) + 1 : 1
         const newplant = {
@@ -24,7 +25,7 @@ export function ajouterPlant(plants, afficherplants, statistique) {
 }
 
 //delete 
-export function supprimerPlant(plants, afficherplants, statistique) {
+export function supprimerplant(plants, afficherplants, statistique) {
     const plantsContainer = document.getElementById("plantscontainer")
     plantsContainer.addEventListener("click", (e) => {
         const btn = e.target.closest('[data-action="delete"]')
@@ -38,5 +39,48 @@ export function supprimerPlant(plants, afficherplants, statistique) {
             afficherplants(plants)
             statistique(plants)
         }
+    })
+}
+
+export function modifierplant(plants, afficherplants, statistique){
+    const plantsContainer = document.getElementById("plantscontainer")
+    const form = document.getElementById("plantform")
+    const modal = document.getElementById("plantmodal")
+    document.getElementById('ajouterplantbtn').textContent='enrégestré'
+        // Afficher les informations
+    plantsContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest('[data-edit="edit"]')
+        const card = btn.closest("article")
+        const id = card.dataset.id
+        const plant = plants.find(p => p.id === id)
+        form.setAttribute("idmodifier", id)
+        document.getElementById("plantname").value = plant.name
+        document.getElementById("scientificnamemodel").value = plant.scientificName
+        document.getElementById("plantcategory").value = plant.category
+        document.getElementById("plantexposure").value = plant.exposition
+        document.getElementById("plantquantity").value = plant.quantity
+        document.getElementById("plantprice").value = plant.price
+        document.getElementById("plantimage").value = plant.image
+        modal.showModal()
+       
+    })
+        // Modifier la plante
+    form.addEventListener("submit", (e) => {
+        const id = form.getAttribute("idmodifier")
+        e.preventDefault()
+        const plant = plants.find(p => p.id === id)
+        if (!plant) return
+        plant.name = document.getElementById("plantname").value.trim()
+        plant.scientificName = document.getElementById("scientificnamemodel").value.trim()
+        plant.category = document.getElementById("plantcategory").value
+        plant.exposition = document.getElementById("plantexposure").value
+        plant.quantity = Number(document.getElementById("plantquantity").value)
+        plant.price = Number(document.getElementById("plantprice").value)
+        plant.image = document.getElementById("plantimage").value.trim()
+        afficherplants(plants)
+        statistique(plants)
+        form.reset()
+        form.setAttribute("idmodifier", "")
+        modal.close()
     })
 }

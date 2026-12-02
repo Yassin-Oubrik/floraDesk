@@ -10,15 +10,15 @@ export function affichermodel() {
     const model = document.getElementById('plantmodal')
     const annuler = document.getElementById('cancelplantmodal')
     const x = document.getElementById('closeplantmodal')
+    const form = document.getElementById('plantform')
+
     btnadd.addEventListener('click',()=>{
         model.showModal()
+        form.reset()
+        form.setAttribute("idmodifier", "")
     })
-    annuler.addEventListener('click',()=>{
-        model.close()
-    })
-    x.addEventListener('click',()=>{
-        model.close()
-    })
+    annuler.addEventListener('click',()=>{model.close()})
+    x.addEventListener('click',()=>{model.close()})
     
 }
 
