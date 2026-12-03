@@ -3,7 +3,7 @@ import { loadplant,afficherplants, recherchePlants } from "./plants.js"
 import {statistique} from './ui.js'
 import { ajouterplant,supprimerplant, modifierplant} from "./crud.js"
 import { validateplant } from "./validation.js"
-import{metello , affichermeteo} from'./Meteo.js'
+import{ affichermeteo} from'./Meteo.js'
 currentDate()
 affichermodel()
 try {
@@ -29,5 +29,6 @@ form.addEventListener("change", (e) => {
 })
 
 affichermeteo()
+
 
  
