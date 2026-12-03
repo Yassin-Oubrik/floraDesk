@@ -11,7 +11,7 @@ export async function afficherplants(plant) {
     const plantsContainer = document.getElementById("plantscontainer")
     const plantexemple = document.querySelector("#plantexemple article")
     const emptyplant = document.getElementById("emptyplant")
-    plantsContainer.innerHTML = ''
+    plantsContainer.innerHTML =''
     if (plant.length === 0) {
         emptyplant.classList.remove('hidden')
         return

@@ -1,8 +1,10 @@
+import { validateplant } from "./validation.js";
 export function ajouterplant(plants, afficherplants, statistique) {
     const form = document.getElementById("plantform")
     const modal = document.getElementById("plantmodal")
     form.addEventListener("submit", (e) => {
         e.preventDefault()
+        if (!validateplant()) return
         if (form.getAttribute("idmodifier")) return
         const lastplant = plants.at(-1)
         const newid = lastplant ? Number(lastplant.id.slice(4)) + 1 : 1
@@ -50,6 +52,7 @@ export function modifierplant(plants, afficherplants, statistique){
         // Afficher les informations
     plantsContainer.addEventListener("click", (e) => {
         const btn = e.target.closest('[data-edit="edit"]')
+        if (!btn) return
         const card = btn.closest("article")
         const id = card.dataset.id
         const plant = plants.find(p => p.id === id)
@@ -68,6 +71,7 @@ export function modifierplant(plants, afficherplants, statistique){
     form.addEventListener("submit", (e) => {
         const id = form.getAttribute("idmodifier")
         e.preventDefault()
+        if (!validateplant()) return
         const plant = plants.find(p => p.id === id)
         if (!plant) return
         plant.name = document.getElementById("plantname").value.trim()

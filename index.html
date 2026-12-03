@@ -99,22 +99,13 @@
                 <p id="meteoadvice" class="text-sm text-gray-700"></p>
             </div>
         </section>
-
-        <!-- Loading -->
-        <div id="meteoloading" class="hidden mt-4 text-center text-[#176B55]">
-            Chargement de la météo...
-        </div>
-
         <!-- Error -->
         <div id="meteoerror" class="hidden mt-4 text-center text-red-600">
         </div>
 
-        <!-- Section card -->
-        <section id="inventory" class="mt-10">
-
-            <!-- Search / Filter / Sort -->
+<!-- Search / Filter / Sort -->
+         <section id="inventory" class="mt-10">
             <div class="grid grid-cols-1 sm:grid-cols-4  gap-4 mb-5">
-
                 <!-- Search -->
                 <div>
                     <label for="searchplant" class="block text-sm font-semibold text-gray-700 mb-2">
@@ -147,6 +138,7 @@
                     </label>
                     <select id="sortPlants"
                         class="w-full border border-gray-300 rounded-lg p-3 bg-white outline-none focus:border-[#3D9B7A] ">
+                        <option value="">par defaut</option>
                         <option value="name-asc">Nom (A-Z)</option>
                         <option value="name-desc">Nom (Z-A)</option>
                         <option value="price-asc">Prix croissant</option>
@@ -262,16 +254,19 @@
                 <label for="plantname" class="block text-sm font-semibold mb-1">
                     Nom
                 </label>
-                <input type="text" id="plantname" name="name" required
+                <input type="text" id="plantname" name="name" 
                     class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                    <p id="error-name" class="hidden text-red-600"></p>
             </div>
 
             <div>
                 <label for="scientificnamemodel" class="block text-sm font-medium mb-1">
                     Nom scientifique
                 </label>
-                <input type="text" id="scientificnamemodel" name="scientificnamemodel" required
+                <input type="text" id="scientificnamemodel" name="scientificnamemodel" 
                     class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                    <p id="error-scientific" class="hidden text-red-600"></p>
+
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -279,7 +274,7 @@
                     <label for="plantcategory" class="block text-sm font-semibold mb-1">
                         Catégorie
                     </label>
-                    <select id="plantcategory" name="category" required
+                    <select id="plantcategory" name="category" 
                         class="w-full border border-gray-300 rounded-lg p-2 bg-white">
                         <option value="">Choisir</option>
                         <option value="Aromatique">Aromatique</option>
@@ -288,13 +283,15 @@
                         <option value="Succulente">Succulente</option>
                         <option value="Plante ornementale">Plante ornementale</option>
                     </select>
+                    <p id="error-category" class="hidden text-red-600"></p>
+
                 </div>
 
                 <div>
                     <label for="plantexposure" class="block text-sm font-semibold mb-1">
                         Exposition
                     </label>
-                    <select id="plantexposure" name="exposition" required
+                    <select id="plantexposure" name="exposition" 
                         class="w-full border border-gray-300 rounded-lg p-2 bg-white">
                         <option value="">Choisir</option>
                         <option value="Plein soleil">Plein soleil</option>
@@ -302,6 +299,8 @@
                         <option value="Ombre">Ombre</option>
                         <option value="Lumière indirecte">Lumière indirecte</option>
                     </select>
+                    <p id="error-exposition" class="hidden text-red-600"></p>
+
                 </div>
             </div>
 
@@ -310,15 +309,19 @@
                     <label for="plantquantity" class="block text-sm font-semibold mb-1">
                         Quantité
                     </label>
-                    <input type="number" id="plantquantity" name="quantity" min="0" required
+                    <input type="number" id="plantquantity" name="quantity" min="0" 
                         class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                        <p id="error-quantity" class="hidden text-red-600"></p>
+
                 </div>
                 <div>
                     <label for="plantprice" class="block text-sm font-semibold mb-1">
                         Prix unitaire (DH)
                     </label>
-                    <input type="number" id="plantprice" name="price" min="0" required
+                    <input type="number" id="plantprice" name="price" step="0.01"
                         class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                        <p id="error-price" class="hidden text-red-600"></p>
+
                 </div>
             </div>
             <div>
@@ -327,6 +330,7 @@
                 </label>
                 <input type="url" id="plantimage" name="image"
                     class="w-full border border-gray-300 rounded-lg p-2 outline-none focus:border-[#3D9B7A]">
+                    <p id="error-image" class="hidden text-red-600"></p>
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t">
                 <button type="button" id="cancelplantmodal" class="p-2  border rounded-lg ">

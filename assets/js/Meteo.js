@@ -1,0 +1,88 @@
+export async function metello(ville) {
+    try {
+        //pour demande les cordoner
+        const rescord = await fetch(
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&countryCode=MA`
+        )
+        if (!rescord.ok) throw new Error(`Erreur ${rescord.status}`)
+        const datacord = await rescord.json()
+        // console.log(datacord)
+        if (!datacord.results || datacord.results.length === 0) throw new Error("Ville introuvable")
+        const latitude = datacord.results[0].latitude
+        const longitude = datacord.results[0].longitude
+        //pour demande les info de metello
+        const resmeteo = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`
+        )
+        if (!resmeteo.ok) throw new Error(`Erreur ${resmeteo.status}`)
+        const datameteo = await resmeteo.json()
+        const infometeo = datameteo.current
+        const temp = infometeo.temperature_2m
+        const wind = infometeo.wind_speed_10m
+        const rain = infometeo.precipitation
+
+        const advice = conseil(temp, wind, rain)
+
+        return {
+            temperature: temp,
+            wind: wind,
+            precipitation: rain,
+            advice: advice
+        }
+    } catch (error) {
+        console.log(error.message)
+    }
+}
+export function affichermeteo() {
+    const btn = document.getElementById("searchmeteo")
+    const ville = document.getElementById("cityinput")
+    const result = document.getElementById("meteoesult")
+    const city = document.getElementById("meteocity")
+    const temp = document.getElementById("temperature")
+    const wind = document.getElementById("windSpeed")
+    const rain = document.getElementById("precipitation")
+    const advice = document.getElementById("meteoadvice")
+    const error = document.getElementById("meteoerror")
+    btn.addEventListener("click", async () => {
+        const name = ville.value.trim()
+        result.classList.add("hidden")
+        error.classList.add("hidden")
+        if (!name) {
+            error.textContent = "veuillez saisir une ville"
+            error.classList.remove("hidden")
+            return
+        }
+        try {
+            const data = await metello(name)
+            city.textContent = name
+            temp.textContent = `${data.temperature} °C`
+            wind.textContent = `${data.wind} km/h`
+            rain.textContent = `${data.precipitation} mm`
+            advice.textContent = data.advice
+            result.classList.remove("hidden")
+        } catch (err) {
+            error.textContent = err.message
+            error.classList.remove("hidden")
+            setTimeout(() => {
+                    error.classList.add("hidden")
+            }, 3000);
+        } 
+    })
+
+}
+function conseil(temp, wind, rain) {
+    if (temp <= 2) {
+        return "Risque de gel : protéger les plantes fragiles."
+    }
+    if (temp >= 35) {
+        return "Forte chaleur : surveiller l'hydratation."
+    }
+    if (wind >= 40) {
+        return "Vent fort : protéger les jeunes plantes."
+    }
+    if (rain > 0) {
+        return "Risque de pluie : réduire l'arrosage extérieur."
+    }
+    return "Conditions normales : maintenir l'arrosage habituel."
+}
+
