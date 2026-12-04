@@ -19,16 +19,7 @@ try {
 }
 //validation
 const form = document.getElementById("plantform")
-
-form.addEventListener("input", (e) => {
-    validateplant(e.target)
-})
-
-form.addEventListener("change", (e) => {
-    validateplant(e.target)
-})
-
+form.addEventListener("input", (e) => {validateplant(e.target)})
+form.addEventListener("change", (e) => {validateplant(e.target)})
 affichermeteo()
 
-
- 

@@ -64,6 +64,7 @@ export function modifierplant(plants, afficherplants, statistique){
         document.getElementById("plantquantity").value = plant.quantity
         document.getElementById("plantprice").value = plant.price
         document.getElementById("plantimage").value = plant.image
+        validateplant()
         modal.showModal()
        
     })

@@ -2,25 +2,27 @@ export async function metello(ville) {
     try {
         //pour demande les cordoner
         const rescord = await fetch(
-                   `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&countryCode=MA`
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr`
+            // &countryCode=MA
         )
         if (!rescord.ok) throw new Error(`Erreur ${rescord.status}`)
         const datacord = await rescord.json()
-        // console.log(datacord)
-        if (!datacord.results || datacord.results.length === 0) throw new Error("Ville introuvable")
-        const latitude = datacord.results[0].latitude
-        const longitude = datacord.results[0].longitude
+        console.log(datacord)
+        // if (!datacord.results || datacord.results.length === 0) throw new Error("Ville introuvable")
+        const y = datacord.results[0].latitude
+        const x = datacord.results[0].longitude
         //pour demande les info de metello
         const resmeteo = await fetch(
-                 `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`
-                )        
+            `https://api.open-meteo.com/v1/forecast?latitude=${y}&longitude=${x}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`
+                )
         if (!resmeteo.ok) throw new Error(`Erreur ${resmeteo.status}`)
         const datameteo = await resmeteo.json()
+        console.log(datameteo);
+
         const infometeo = datameteo.current
         const temp = infometeo.temperature_2m
         const wind = infometeo.wind_speed_10m
-        const rain = infometeo.precipitation
-
+        const rain = datameteo.daily.precipitation_sum[0]
         const advice = conseil(temp, wind, rain)
 
         return {
@@ -32,6 +34,8 @@ export async function metello(ville) {
         }
     } catch (error) {
         console.log(error.message)
+        throw error
+
     }
 }
 export function affichermeteo() {
@@ -48,11 +52,11 @@ export function affichermeteo() {
         const nom = ville.value.trim()
         result.classList.add("hidden")
         error.classList.add("hidden")
-        if (!nom) {
-            error.textContent = "veuillez saisir une ville"
-            error.classList.remove("hidden")
-            return
-        }
+        // if (!nom) {
+        //     error.textContent = "veuillez saisir une ville"
+        //     error.classList.remove("hidden")
+        //     return
+        // }
         try {
             const data = await metello(nom)
             city.textContent = data.name
@@ -62,12 +66,12 @@ export function affichermeteo() {
             advice.textContent = data.advice
             result.classList.remove("hidden")
         } catch (err) {
-            error.textContent = err.message
+            error.textContent = 'La ville demandées est introuvables.'
             error.classList.remove("hidden")
             setTimeout(() => {
-                    error.classList.add("hidden")
+                error.classList.add("hidden")
             }, 3000);
-        } 
+        }
     })
 }
 function conseil(temp, wind, rain) {

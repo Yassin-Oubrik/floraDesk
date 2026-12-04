@@ -30,8 +30,10 @@ export async function afficherplants(plant) {
         card.querySelector('[data-quantity="quantity"]').textContent = element.quantity
         card.querySelector('[data-price="price"]').textContent = element.price
         const badge = card.querySelector('[data-badge="badge"]');
+                badge.classList.remove('hidden')
+        badge.classList.add('invisible')
         if (Number(element.quantity) <= 5) {
-            badge.classList.remove("hidden")
+            badge.classList.remove("invisible")
             badge.classList.add("block")
         }
         // Ajouter la carte dans le container
