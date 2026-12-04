@@ -32,7 +32,7 @@ L'application est accessible en ligne :
 
 ### 5. Stock critique
 
-![Stock critique](assets/images/critique.webp)
+![Stock critique](assets/images/critique.png)
 
 ### 6. Module météo
 
